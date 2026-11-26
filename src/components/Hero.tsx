@@ -88,6 +88,7 @@ export default function Hero() {
     let limeTexture: Texture | null = null;
     let cherryTexture: Texture | null = null;
     let disposed = false;
+    const timeouts = new Set<number>();
 
     /* ---------- Loader + intro ---------- */
     const intro = gsap.timeline({ paused: true });
@@ -206,8 +207,8 @@ export default function Hero() {
         const nextY = (Math.random() - 0.5) * 200;
 
         gsap.set(berry, { rotation: startAngle, x: baseX, y: baseY });
-        gsap
-          .timeline()
+        const timeline = gsap.timeline();
+        timeline
           .to(berry, {
             x: centerX,
             y: centerY,
@@ -217,8 +218,22 @@ export default function Hero() {
             duration: 0.5,
             ease: "power2.in",
             onComplete: () => {
-              berry.src = flavor === "cherry" ? ASSETS.cherry : ASSETS.blueberry;
               heroCenter.style.zIndex = "50";
+              // Hold this berry hidden until its new model is really there
+              if (berry.offsetParent) {
+                timeline.pause();
+                let timer = 0;
+                const resume = () => {
+                  clearTimeout(timer);
+                  timeouts.delete(timer);
+                  berry.removeEventListener("load", resume);
+                  if (!disposed) timeline.resume();
+                };
+                berry.addEventListener("load", resume);
+                timer = window.setTimeout(resume, 3000);
+                timeouts.add(timer);
+              }
+              berry.src = flavor === "cherry" ? ASSETS.cherry : ASSETS.blueberry;
             },
           })
           .to(berry, { duration: 0.3 })
@@ -336,7 +351,6 @@ export default function Hero() {
 
     /* ---------- Bubbles ---------- */
     const bubbles = $<HTMLElement>("#bubbles-container");
-    const timeouts = new Set<number>();
     const createBubble = () => {
       if (!visible || document.hidden) return;
       const b = document.createElement("img");
@@ -438,6 +452,7 @@ export default function Hero() {
                 exposure="1.0"
                 interaction-prompt="none"
                 camera-orbit={b.orbit}
+                loading="eager"
               />
             ))}
           </div>
@@ -470,6 +485,7 @@ export default function Hero() {
                 exposure="1.2"
                 interaction-prompt="none"
                 camera-orbit={b.orbit}
+                loading="eager"
               />
             ))}
           </div>
@@ -512,8 +528,9 @@ export default function Hero() {
       </section>
 
       <div style={{ display: "none" }} aria-hidden>
-        <model-viewer src={ASSETS.blueberry} />
-        <model-viewer src={ASSETS.cherry} />
+        {/* eager: hidden models are otherwise never fetched */}
+        <model-viewer src={ASSETS.blueberry} loading="eager" />
+        <model-viewer src={ASSETS.cherry} loading="eager" />
       </div>
     </>
   );
