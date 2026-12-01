@@ -134,18 +134,6 @@ export function Ingredients() {
 /* ---------------- Taste ---------------- */
 const FLAVORS = [
   {
-    id: "lime" as const,
-    name: "Zéro Citron vert",
-    tag: "Citron vert · Myrtille · Menthe",
-    img: ASSETS.canLime,
-    copy: "Un zeste de citron vert bien vif, de la myrtille sauvage et un souffle de menthe fraîche.",
-    notes: [
-      { l: "Douceur", v: 44 },
-      { l: "Pétillant", v: 94 },
-      { l: "Fruité", v: 86 },
-    ],
-  },
-  {
     id: "cherry" as const,
     name: "Zéro Cerise",
     tag: "Cerise · Cola · Vanille",
@@ -155,6 +143,18 @@ const FLAVORS = [
       { l: "Douceur", v: 62 },
       { l: "Pétillant", v: 88 },
       { l: "Fruité", v: 74 },
+    ],
+  },
+  {
+    id: "lime" as const,
+    name: "Zéro Citron vert",
+    tag: "Citron vert · Myrtille · Menthe",
+    img: ASSETS.canLime,
+    copy: "Un zeste de citron vert bien vif, de la myrtille sauvage et un souffle de menthe fraîche.",
+    notes: [
+      { l: "Douceur", v: 44 },
+      { l: "Pétillant", v: 94 },
+      { l: "Fruité", v: 86 },
     ],
   },
 ];

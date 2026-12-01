@@ -20,9 +20,9 @@
   --font-head: var(--font-galada), "Galada", cursive;
 
   /* Dynamic background */
-  --bg-inner: #0b4f8a;
-  --bg-mid: #04294e;
-  --bg-outer: #010c14;
+  --bg-inner: #9c1740;
+  --bg-mid: #520a22;
+  --bg-outer: #17030a;
 }
 
 
@@ -39,10 +39,10 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
-body.cherry-theme {
-  --bg-inner: #9c1740;
-  --bg-mid: #520a22;
-  --bg-outer: #17030a;
+body.lime-theme {
+  --bg-inner: #0b4f8a;
+  --bg-mid: #04294e;
+  --bg-outer: #010c14;
 }
 
 /* Fixed radial gradient so the whole site shares the flavor colour */
@@ -296,10 +296,6 @@ body.cherry-theme {
   --progress-bar-color: transparent;
   filter: drop-shadow(0 10px 20px rgba(0, 0, 0, 0.3));
 }
-/* Blueberries fill their frame more than cherries: scale them down so the can stays readable.
-   `scale` composes with the per-frame `transform`, so motion is unaffected. */
-.berry { scale: 0.66; }
-body.cherry-theme .berry { scale: 1; }
 .b1 { top: 25%; left: 30%; width: 220px; height: 220px; }
 .b2 { top: 60%; left: 42%; width: 100px; height: 100px; }
 .b3 { top: 30%; left: 62%; width: 250px; height: 250px; }

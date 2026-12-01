@@ -45,6 +45,9 @@ type ModelViewerEl = HTMLElement & {
 };
 type BerryEl = HTMLElement & { src: string };
 
+// Blueberries fill their frame more than cherries: rest at a smaller size so the can stays readable.
+const BLUEBERRY_SCALE = 0.66;
+
 const BERRIES_FG = [
   { cls: "b1", orbit: "45deg 120deg 105%" },
   { cls: "b2", orbit: "-120deg 45deg 105%" },
@@ -84,7 +87,7 @@ export default function Hero() {
 
     let isSwitching = false;
     let switchSpin = 0;
-    let current: Flavor = "lime";
+    let current: Flavor = "cherry";
     let limeTexture: Texture | null = null;
     let cherryTexture: Texture | null = null;
     let disposed = false;
@@ -117,7 +120,7 @@ export default function Hero() {
     modelViewer.addEventListener("progress", onProgress);
 
     /* ---------- Texture preload ---------- */
-    // The model already ships with the Lime label: never apply a texture on load, it would flash on screen.
+    // The model already ships with the Cherry label: never apply a texture on load, it would flash on screen.
     const onLoad = async () => {
       reveal();
       try {
@@ -150,9 +153,9 @@ export default function Hero() {
 
       // 1. Background
       const target =
-        flavor === "cherry"
-          ? { inner: "#9c1740", mid: "#520a22", outer: "#17030a" }
-          : { inner: "#0b4f8a", mid: "#04294e", outer: "#010c14" };
+        flavor === "lime"
+          ? { inner: "#0b4f8a", mid: "#04294e", outer: "#010c14" }
+          : { inner: "#9c1740", mid: "#520a22", outer: "#17030a" };
       gsap.to(document.body, {
         "--bg-inner": target.inner,
         "--bg-mid": target.mid,
@@ -173,8 +176,8 @@ export default function Hero() {
           modelViewer.style.filter = `blur(${spin.blur}px)`;
         },
         onComplete: () => {
-          body.classList.toggle("cherry-theme", flavor === "cherry");
-          applyTexture(flavor === "cherry" ? cherryTexture : limeTexture);
+          body.classList.toggle("lime-theme", flavor === "lime");
+          applyTexture(flavor === "lime" ? limeTexture : cherryTexture);
           gsap.to(spin, {
             val: 720,
             blur: 0,
@@ -203,6 +206,7 @@ export default function Hero() {
         const startAngle = parseFloat(berry.dataset.angle ?? "0") || 0;
         const baseX = parseFloat(berry.dataset.baseX ?? "0") || 0;
         const baseY = parseFloat(berry.dataset.baseY ?? "0") || 0;
+        const restScale = flavor === "lime" ? BLUEBERRY_SCALE : 1;
         const nextX = (Math.random() - 0.5) * 200;
         const nextY = (Math.random() - 0.5) * 200;
 
@@ -233,7 +237,7 @@ export default function Hero() {
                 timer = window.setTimeout(resume, 3000);
                 timeouts.add(timer);
               }
-              berry.src = flavor === "cherry" ? ASSETS.cherry : ASSETS.blueberry;
+              berry.src = flavor === "lime" ? ASSETS.blueberry : ASSETS.cherry;
             },
           })
           .to(berry, { duration: 0.3 })
@@ -244,11 +248,12 @@ export default function Hero() {
             x: nextX,
             y: nextY,
             rotation: startAngle + 90,
-            scale: 1,
+            scale: restScale,
             opacity: berry.dataset.op ?? 1,
             duration: 0.9,
             ease: "back.out(1.5)",
             onComplete: () => {
+              berry.dataset.scale = String(restScale);
               berry.dataset.angle = String(startAngle + 90);
               berry.dataset.baseX = String(nextX);
               berry.dataset.baseY = String(nextY);
@@ -263,7 +268,7 @@ export default function Hero() {
     const onCard = (e: Event) => switchFlavor((e.currentTarget as HTMLElement).dataset.flavor as Flavor);
     cards.forEach((c) => c.addEventListener("click", onCard));
     const arrows = Array.from(scope.querySelectorAll<HTMLButtonElement>(".nav-arrow"));
-    const onArrow = () => switchFlavor(current === "lime" ? "cherry" : "lime");
+    const onArrow = () => switchFlavor(current === "cherry" ? "lime" : "cherry");
     arrows.forEach((a) => a.addEventListener("click", onArrow));
     const onExternal = (e: Event) => switchFlavor((e as CustomEvent<Flavor>).detail);
     window.addEventListener(FLAVOR_EVENT, onExternal);
@@ -275,6 +280,7 @@ export default function Hero() {
       b.dataset.angle = String(Math.random() * 360);
       b.dataset.baseX = "0";
       b.dataset.baseY = "0";
+      b.dataset.scale = "1";
       b.dataset.op = getComputedStyle(b).opacity;
     });
 
@@ -327,6 +333,7 @@ export default function Hero() {
           let angle = parseFloat(berry.dataset.angle!) || 0;
           const baseX = parseFloat(berry.dataset.baseX!) || 0;
           const baseY = parseFloat(berry.dataset.baseY!) || 0;
+          const scale = parseFloat(berry.dataset.scale!) || 1;
           rx += (tRx - rx) * 0.1;
           ry += (tRy - ry) * 0.1;
           angle += reduced ? 0 : 0.2 * speed;
@@ -337,7 +344,7 @@ export default function Hero() {
           const phase = (time + i * 0.7) * ((Math.PI * 2) / DUR[i % 9]);
           const floatY = reduced ? 0 : Math.sin(phase) * 15;
           const floatA = reduced ? 0 : Math.cos(phase) * 6;
-          berry.style.transform = `translate(${rx + baseX}px, ${ry + baseY + floatY}px) rotate(${angle + floatA}deg)`;
+          berry.style.transform = `translate(${rx + baseX}px, ${ry + baseY + floatY}px) rotate(${angle + floatA}deg) scale(${scale})`;
         });
       }
 
@@ -447,7 +454,7 @@ export default function Hero() {
               <model-viewer
                 key={b.cls}
                 className={`berry ${b.cls}`}
-                src={ASSETS.blueberry}
+                src={ASSETS.cherry}
                 environment-image="neutral"
                 exposure="1.0"
                 interaction-prompt="none"
@@ -480,7 +487,7 @@ export default function Hero() {
               <model-viewer
                 key={b.cls}
                 className={`berry ${b.cls}`}
-                src={ASSETS.blueberry}
+                src={ASSETS.cherry}
                 environment-image="neutral"
                 exposure="1.2"
                 interaction-prompt="none"
@@ -493,19 +500,19 @@ export default function Hero() {
           <div className="hero-right">
             <div className="product-carousel">
               <div className="carousel-cards">
-                <button type="button" className="card active" data-flavor="lime" aria-pressed="true">
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={ASSETS.canLime} alt="" width={140} height={140} />
-                  <span className="card-info">
-                    <span>Zéro Citron vert</span>
-                    <span>2,99 €</span>
-                  </span>
-                </button>
-                <button type="button" className="card" data-flavor="cherry" aria-pressed="false">
+                <button type="button" className="card active" data-flavor="cherry" aria-pressed="true">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img src={ASSETS.canCherry} alt="" width={140} height={140} />
                   <span className="card-info">
                     <span>Zéro Cerise</span>
+                    <span>2,99 €</span>
+                  </span>
+                </button>
+                <button type="button" className="card" data-flavor="lime" aria-pressed="false">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src={ASSETS.canLime} alt="" width={140} height={140} />
+                  <span className="card-info">
+                    <span>Zéro Citron vert</span>
                     <span>2,99 €</span>
                   </span>
                 </button>

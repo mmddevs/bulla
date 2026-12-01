@@ -7,7 +7,7 @@ A **crisp, immersive product experience** built with Next.js, Tailwind CSS, and 
 ## Features
 
 - Full-screen hero with a 3D soda can that tilts toward the cursor in real time, framed by oversized script headlines and a glass navigation bar
-- Two flavours, Zéro Citron vert and Zéro Cerise, switched from the carousel cards, arrows, or taste section
+- Two flavours, Zéro Cerise and Zéro Citron vert, switched from the carousel cards, arrows, or taste section
 - Choreographed flavour transition with a background colour morph, a 720° can spin with motion blur, a texture swap at the peak, and fruits that implode then burst back out as blueberries or cherries
 - Floating 3D fruits and leaves with mouse parallax and pointer repulsion, over an endless stream of rising bubbles
 - Loading screen tied to the 3D model progress, followed by a staggered entrance of the header, headlines, and flavour cards

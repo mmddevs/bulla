@@ -2,7 +2,7 @@ export const ASSETS = {
   leaves: "/assets/leaves.glb",
   cherry: "/assets/cherry.glb",
   blueberry: "/assets/blueberry.glb",
-  can: "/assets/can-lime.glb",
+  can: "/assets/can-cherry.glb",
   canCherry: "/assets/can-cherry.png",
   canLime: "/assets/can-lime.png",
   texCherry: "/assets/tex-cherry.jpg",

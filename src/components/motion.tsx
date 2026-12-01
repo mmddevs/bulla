@@ -50,7 +50,7 @@ export function Counter({ to, suffix = "", decimals = 0 }: { to: number; suffix?
 
 /** Lets any section drive the hero flavor switch. */
 export function FlavorButton({ flavor, children }: { flavor: Flavor; children: ReactNode }) {
-  const [active, setActive] = useState<Flavor>("lime");
+  const [active, setActive] = useState<Flavor>("cherry");
   useEffect(() => {
     const on = (e: Event) => setActive((e as CustomEvent<Flavor>).detail);
     window.addEventListener(`${FLAVOR_EVENT}:changed`, on);

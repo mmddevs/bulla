@@ -16,12 +16,12 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Bulla Soda Light | Pur zéro, pure fraîcheur",
     description: "Zéro sucre, zéro compromis. La fraîcheur réinventée dans chaque bulle.",
-    images: ["/assets/can-lime.png"],
+    images: ["/assets/can-cherry.png"],
   },
 };
 
 export const viewport: Viewport = {
-  themeColor: "#010c14",
+  themeColor: "#17030a",
   width: "device-width",
   initialScale: 1,
 };
